@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "outloud"
+version = "0.1.0"
+description = "Text to speech that just works. Two lines, no API key, runs offline."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Ali Zulfiqar" }]
+keywords = ["tts", "text-to-speech", "speech", "audio", "offline", "kokoro"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "kokoro-onnx>=0.4.5",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "numpy>=1.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/codewithfourtix/outloud"
+Issues = "https://github.com/codewithfourtix/outloud/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/outloud"]
