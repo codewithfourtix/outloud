@@ -1,4 +1,4 @@
-"""One-time download and caching of the voice model files (~92 MB total)."""
+"""One-time download and caching of the voice model files (~200 MB total)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,9 @@ from pathlib import Path
 
 _RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
 
-MODEL_FILE = "kokoro-v1.0.int8.onnx"
+# fp16 over int8: on CPUs we benchmarked, int8 runs ~5x slower than realtime
+# while fp16 is ~2x faster than realtime at half the fp32 download size.
+MODEL_FILE = "kokoro-v1.0.fp16.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 
 _URLS = {
@@ -69,7 +71,7 @@ def ensure_assets() -> tuple[Path, Path]:
         dest = directory / name
         if not dest.exists():
             sys.stderr.write(
-                f"outloud: first run — fetching {name} (one-time download)\n"
+                f"outloud: first run - fetching {name} (one-time download)\n"
             )
             _download(name, url, dest)
     return directory / MODEL_FILE, directory / VOICES_FILE
