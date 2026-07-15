@@ -15,6 +15,9 @@ _current: Playback | None = None
 
 _SAVE_FORMATS = (".wav", ".mp3", ".flac", ".ogg")
 _PAUSE_BETWEEN_CHUNKS = 0.15  # seconds of silence stitched between chunks
+# The first thing spoken is kept short so audio starts as soon as possible;
+# later chunks stay large for better pacing.
+_FIRST_CHUNK_MAX_CHARS = 100
 
 
 def speak(
@@ -40,6 +43,8 @@ def speak(
     """
     global _current
     chunks = split_text(str(text))
+    if chunks:
+        chunks = split_text(chunks[0], max_chars=_FIRST_CHUNK_MAX_CHARS) + chunks[1:]
     playback = Playback()
     with _current_lock:
         if _current is not None:
